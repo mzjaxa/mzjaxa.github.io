@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-side="dev">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mzja — Minecraft Developer</title>
+    <meta name="description" content="mzja is a developer who builds apps and plugins for Minecraft servers. Projects, reviews and vouches.">
+    <meta property="og:title" content="mzja — Minecraft Developer">
+    <meta property="og:description" content="Apps and plugins for Minecraft servers and gaming communities.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mzjaxa.github.io">
+    <meta property="og:image" content="https://mzjaxa.github.io/images/mzhub/home.jpg">
+    <meta name="theme-color" content="#db2777">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23db2777' d='M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z'/%3E%3C/svg%3E">
+    <script>
+        /* Set the theme before the page paints so it never flashes */
+        (() => {
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch {}
+            document.documentElement.dataset.theme =
+                saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/site.css?v=19">
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a class="brand" href="#top">mz<span>ja</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects" data-only="dev">Projects</a>
+            <a href="#experience" data-only="staff">Experience</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#vouches">Vouches</a>
+            <a href="dark-background.html" data-only="staff">Dark Background</a>
+        </div>
+        <button class="side-switch" id="sideSwitch" type="button"><span data-only="dev">Staff</span><span data-only="staff">Dev</span></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark mode">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.9 2.9-1.4 1.4zM15.5 16.9l1.4-1.4 2.9 2.9-1.4 1.4zM4.2 18.4l2.9-2.9 1.4 1.4-2.9 2.9zM15.5 7.1l2.9-2.9 1.4 1.4-2.9 2.9z"/></svg>
+        </button>
+    </div>
+</nav>
+
+<main id="top">
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="channel-pictures/emma.jpg" alt="mzja">
+        <div>
+            <h1>Hey, I'm <span>mzja</span></h1>
+            <p data-only="dev">I'm a developer who builds apps and plugins for Minecraft servers and gaming communities.</p>
+            <p data-only="staff">I've been staffing Minecraft servers since I was 11, from moderator all the way up to owner.</p>
+            <div class="hero-actions">
+                <a class="btn" href="https://discord.com/users/1473639178834149417" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+                    DM me on Discord
+                </a>
+                <a class="btn ghost" href="#projects" data-only="dev">See my projects</a>
+                <a class="btn ghost" href="#experience" data-only="staff">See my servers</a>
+                <button class="btn ghost" id="backToDev" type="button" data-only="staff">Back to developing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAFF NUMBERS: filled in by the script -->
+    <dl class="stats" id="staffStats" data-only="staff"></dl>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>Who I am</h2>
+        <div class="about-grid">
+            <div class="panel">
+                <h3>Quick facts</h3>
+                <div class="facts">
+                    <div class="fact"><span>Age</span><b>15</b></div>
+                    <div class="fact"><span>From</span><b>France / Canada</b></div>
+                    <div class="fact" data-only="dev"><span>Role</span><b>Developer</b></div>
+                    <div class="fact" data-only="staff"><span>Role</span><b>Staff member</b></div>
+                    <div class="fact" data-only="staff"><span>Staffing since</span><b>Age 11</b></div>
+                </div>
+            </div>
+            <div class="panel" data-only="staff">
+                <h3>Roles I've held</h3>
+                <div class="facts" id="roleLadder"></div>
+            </div>
+            <div class="panel" data-only="dev">
+                <h3>Skills</h3>
+                <div class="chip-group">
+                    <p>Code</p>
+                    <div class="chips">
+                        <span class="chip">JavaScript</span><span class="chip">Python</span>
+                        <span class="chip">HTML / CSS</span><span class="chip">Node.js</span><span class="chip">Electron</span>
+                        <span class="chip">Spigot / Paper</span><span class="chip">Discord API</span>
+                    </div>
+                </div>
+                <div class="chip-group">
+                    <p>Outside code</p>
+                    <div class="chips">
+                        <span class="chip">Piano</span><span class="chip">Biking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" data-only="staff">
+        <h2>Servers I've staffed</h2>
+        <div class="roles" id="roleList"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" data-only="dev">
+        <h2>What I've built</h2>
+
+        <div class="feature">
+            <div class="feature-top">
+                <div>
+                    <h3>MZHub</h3>
+                    <p>An all-in-one gaming hub for Windows: your games, launchers, Minecraft servers, music and play stats in one app.</p>
+                    <div class="chips"><span class="chip">Electron</span><span class="chip">JavaScript</span><span class="chip">SQLite</span></div>
+                </div>
+                <div class="feature-actions">
+                    <a class="btn ghost" href="mzhub-preview/index.html" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        Preview
+                    </a>
+                    <a class="btn" href="https://mzja.netlify.app/downloads/MZHub-Setup-0.1.0.exe" download>
+                        <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                        Install · 128 MB
+                    </a>
+                </div>
+            </div>
+            <div class="viewer">
+                <img id="shotMain" src="images/mzhub/home.jpg" alt="MZHub home screen" width="800" height="500">
+                <div class="shots" id="shots">
+                    <button type="button" aria-pressed="true" data-alt="MZHub home screen"><img src="images/mzhub/home.jpg" alt="" loading="lazy">Home</button>
+                    <button type="button" aria-pressed="false" data-alt="MZHub game library"><img src="images/mzhub/library.jpg" alt="" loading="lazy">Library</button>
+                    <button type="button" aria-pressed="false" data-alt="MZHub game page"><img src="images/mzhub/game-page.jpg" alt="" loading="lazy">Game</button>
+                    <button type="button" aria-pressed="false" data-alt="MZHub settings"><img src="images/mzhub/settings.jpg" alt="" loading="lazy">Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="subhead">Plugins, network tools and a client</h3>
+        <div class="project-list" id="projectList"></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+        <h2>What people say</h2>
+        <div class="score" id="score"></div>
+        <div class="review-grid" id="reviewGrid"></div>
+    </section>
+
+    <!-- VOUCHES -->
+    <section id="vouches">
+        <h2>Vouches</h2>
+        <p class="section-intro"><span id="vouchCount"></span> people vouch for me.</p>
+        <ul class="vouch-list" id="vouchList"></ul>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact">
+        <h2 data-only="dev">Need a developer?</h2>
+        <h2 data-only="staff">Need a staff member?</h2>
+        <p>Tell me about your server and what you need. Discord is the best place to reach me.</p>
+        <a class="btn" href="https://discord.com/users/1473639178834149417" target="_blank" rel="noopener">DM me on Discord</a>
+    </div>
+
+</main>
+
+<footer>
+    <span>© 2026 mzja</span>
+    <a href="https://discord.com/users/1473639178834149417" target="_blank" rel="noopener">Discord</a>
+</footer>
+
+<script>
+    /* ---------- Content ---------- */
+    /* Biggest server first */
+    const roles = [
+        { name: 'SMPFinder', role: 'Jr. Staff', meta: '71,000 members', status: 'Active' },
+        { name: 'Lucnoxity Tierlist', role: 'Moderator', meta: '12,000 members', status: 'Resigned' },
+        { name: 'UnstablePvP', role: 'Moderator', meta: '~10,500 members', status: 'Resigned' },
+        { name: 'TotemVanilla', role: 'Manager / Developer', meta: '5,700 members', status: 'Resigned' },
+        { name: 'MaghrebSMP', role: 'Moderator', meta: '4,200 members', status: 'Resigned' },
+        { name: 'HazeSMP', role: 'Administrator', meta: '4,100 members', status: 'Active' },
+        { name: 'Renewed Ruby Network', role: 'Overseer / Developer', meta: '1,600 members', status: 'Resigned' },
+        { name: 'Time Legacy', role: 'Owner', meta: '500 members', status: 'Shut down' },
+        { name: 'Mango Client', role: 'Administrator', meta: '450 members', status: 'Resigned' }
+    ];
+
+    const projects = [
+        { name: 'Easy-Mod', tag: 'Plugin', text: 'Tracks warns and mutes so the next punishment length is picked automatically.' },
+        { name: 'Custom Enchants', tag: 'Plugin', text: 'New enchants like Zeus and Poseidon.' },
+        { name: 'Shop NPC', tag: 'Plugin', text: 'Right-click an NPC to buy its item, paid from your balance.' },
+        { name: 'Velocity Syncer', tag: 'Network', text: 'Sends commands to two servers at once through a shared database.' },
+        { name: 'Discord Link', tag: 'Discord', text: 'Players can /msg in-game players straight from Discord.' },
+        { name: 'Time Legacy Client', tag: 'Client', text: 'A custom Minecraft client made for the Time Legacy server.' },
+        { name: 'ReplayGuard', tag: 'Plugin', text: 'Saves the last 30 seconds of a player\'s movement and hits when they get reported, so staff can watch it back before they punish.' },
+        { name: 'QueueFlow', tag: 'Network', text: 'Holds everyone in a lobby queue while a server restarts, then sends them back in order without crowding the join.' },
+        { name: 'ArenaForge', tag: 'Plugin', text: 'Save any build as a PvP arena. After each fight it repairs the blocks a few at a time, so the server doesn\'t lag.' }
+    ];
+
+    const reviews = [
+        { name: 'Zyklus', role: 'H-Manager @ VincentVanilla', stars: 5, text: 'Really good, I would give you a 5 instant!' },
+        { name: 'BestOfAfrika', role: 'Sr. Mod @ EuropeMC', stars: 5, text: 'Very kind, easy to work and communicate with, and does what she is told.' },
+        { staffOnly: true, name: 'NoLongerGodTier', role: 'Administrator @ BeyondMC', stars: 5, text: 'Very good staff member' },
+        { name: 'xyzhenrik', role: 'Engineer @ MangoClient', stars: 4, text: 'The way you organize and create stuff is really awesome, also the way you talk and engage with other people is always really polite.' },
+        { name: '1t4ch1yt', role: 'Manager @ MaghrebSMP', stars: 4, text: 'Hyper, fast in her actions but overall good!' },
+        { name: 'Mezo', role: 'Manager @ FireVanilla', stars: 5, text: 'Quite professional when she wants to be.' }
+    ];
+
+    const vouches = [
+        'Rafelynx', 'Syncx', 'xWaskt', 'Max', '3vhy', 'NoLongerGodTier', 'BestOfAfrika',
+        'stxr', 'Panduh', 'Bahu', 'EchoWolf', 'Mezo', 'Zyklus', 'xyzhenrik',
+        'Itachi', 'Burple_Paint', 'Azjm', 'Lars', 'angezxi', 'Dew', 'RelentFX',
+        'A7', 'RX'
+    ];
+
+    /* ---------- Render ---------- */
+    document.getElementById('roleList').innerHTML = roles.map(r => `
+        <div class="role">
+            <div>
+                <div class="role-name">${r.name}</div>
+                <div class="role-meta">${r.meta}</div>
+            </div>
+            <div class="role-side">
+                <span class="role-title">${r.role}</span>
+                ${r.status ? `<span class="badge ${r.status === 'Active' ? 'active' : ''}">${r.status}</span>` : ''}
+            </div>
+        </div>`).join('');
+
+    /* Staff numbers and role ladder. The member total is typed in by hand. */
+    document.getElementById('staffStats').innerHTML = [
+        [roles.length, 'servers staffed'],
+        [roles.filter(r => r.status === 'Active').length, 'active right now'],
+        ['130,000+', 'members across them']
+    ].map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('');
+
+    const ranks = ['Owner', 'Overseer', 'Manager', 'Administrator', 'Moderator', 'Jr. Staff'];
+    document.getElementById('roleLadder').innerHTML = ranks.map(rank => {
+        const at = roles.filter(r => r.role.split(' / ')[0] === rank).map(r => r.name);
+        return at.length ? `<div class="fact"><b>${rank}</b><span>${at.join(', ')}</span></div>` : '';
+    }).join('');
+
+    const projectCard = p => `
+        <article class="project">
+            <div class="project-head"><h4>${p.name}</h4><span class="badge">${p.tag}</span></div>
+            <p>${p.text}</p>
+        </article>`;
+
+    document.getElementById('projectList').innerHTML = projects.map(projectCard).join('');
+
+    const stars = n => '★'.repeat(n) + `<i>${'★'.repeat(5 - n)}</i>`;
+    const renderReviews = () => {
+        const shown = reviews.filter(r => !r.staffOnly || document.documentElement.dataset.side === 'staff');
+        const avg = shown.reduce((s, r) => s + r.stars, 0) / shown.length;
+        document.getElementById('score').innerHTML =
+            `<b>${avg.toFixed(1)}</b><span class="stars">${stars(Math.round(avg))}</span><span class="muted">${shown.length} reviews</span>`;
+        document.getElementById('reviewGrid').innerHTML = shown.map(r => `
+            <div class="review">
+                <span class="stars">${stars(r.stars)}</span>
+                <p>“${r.text}”</p>
+                <div class="review-by"><b>${r.name}</b><br><span>${r.role}</span></div>
+            </div>`).join('');
+    };
+    renderReviews();
+
+    document.getElementById('vouchCount').textContent = vouches.length;
+    document.getElementById('vouchList').innerHTML = vouches.map(name => `<li>${name}</li>`).join('');
+
+    /* ---------- MZHub screenshots ---------- */
+    const shotMain = document.getElementById('shotMain');
+    const shotButtons = document.querySelectorAll('#shots button');
+    shotButtons.forEach(b => b.addEventListener('click', () => {
+        shotMain.src = b.querySelector('img').src;
+        shotMain.alt = b.dataset.alt;
+        shotButtons.forEach(o => o.setAttribute('aria-pressed', o === b));
+    }));
+
+    /* ---------- Dark mode ---------- */
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const showTheme = () => themeToggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    themeToggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        showTheme();
+    });
+    showTheme();
+
+    /* ---------- Highlight the nav link for the section in view ---------- */
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+            link.classList.toggle('active', e.isIntersecting);
+        });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('section').forEach(s => observer.observe(s));
+</script>
+
+<!-- COMMAND BAR: the commands live in scripts/commands.js -->
+<canvas id="cmdSky" aria-hidden="true"></canvas>
+<div class="cmd" id="cmdBar">
+    <button class="cmd-open" id="cmdOpen" type="button" aria-expanded="false" aria-controls="cmdPanel"><kbd>/</kbd> Type a command</button>
+    <div class="cmd-panel" id="cmdPanel" hidden>
+        <div class="cmd-log" id="cmdLog" role="log" aria-label="Command output" tabindex="0"></div>
+        <div class="cmd-hints" id="cmdHints"></div>
+        <form class="cmd-form" id="cmdForm">
+            <input id="cmdInput" type="text" aria-label="Command" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" enterkeyhint="send">
+            <button class="cmd-close" id="cmdClose" type="button">Close</button>
+        </form>
+    </div>
+</div>
+<dialog class="death" id="deathScreen" aria-labelledby="deathTitle">
+    <h2 id="deathTitle">You died!</h2>
+    <p>Visitor fell out of the website</p>
+    <form method="dialog"><button class="btn">Respawn</button></form>
+</dialog>
+<script src="scripts/commands.js?v=4"></script>
+</body>
+</html>
