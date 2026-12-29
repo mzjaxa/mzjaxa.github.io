@@ -189,13 +189,16 @@
     const roles = [
         { name: 'SMPFinder', role: 'Jr. Staff', meta: '71,000 members', status: 'Active' },
         { name: 'Lucnoxity Tierlist', role: 'Moderator', meta: '12,000 members', status: 'Resigned' },
-        { name: 'UnstablePvP', role: 'Moderator', meta: '~10,500 members', status: 'Resigned' },
+        { name: 'UnstablePvP', role: 'Moderator', meta: '~10,500 members · 180 online', status: 'Resigned' },
         { name: 'TotemVanilla', role: 'Manager / Developer', meta: '5,700 members', status: 'Resigned' },
-        { name: 'MaghrebSMP', role: 'Moderator', meta: '4,200 members', status: 'Resigned' },
-        { name: 'HazeSMP', role: 'Administrator', meta: '4,100 members', status: 'Active' },
-        { name: 'Renewed Ruby Network', role: 'Overseer / Developer', meta: '1,600 members', status: 'Resigned' },
-        { name: 'Time Legacy', role: 'Owner', meta: '500 members', status: 'Shut down' },
-        { name: 'Mango Client', role: 'Administrator', meta: '450 members', status: 'Resigned' }
+        { name: 'JobSMP', role: 'Head Manager', meta: '5,400 members · 140 online', status: 'Nuked' },
+        { name: 'MaghrebSMP', role: 'Moderator', meta: '4,200 members · 160 online', status: 'Resigned' },
+        { name: 'HazeSMP', role: 'Administrator', meta: '4,100 members · 75 online', status: 'Active' },
+        { name: 'OG TimeLegacy', role: 'Moderator / Developer', meta: '1,010 members · 20 online', status: 'Nuked' },
+        { name: 'Renewed Time Legacy', role: 'Owner', meta: '500 members', status: 'Shut down' },
+        { name: 'Renewed Ruby Network', role: 'Overseer / Developer', meta: '500 members', status: 'Resigned' },
+        { name: 'Mango Client', role: 'Administrator', meta: '450 members', status: 'Resigned' },
+        { name: 'OG Ruby Network', role: 'Manager', meta: '350 members' }
     ];
 
     const projects = [
@@ -223,7 +226,7 @@
         'Rafelynx', 'Syncx', 'xWaskt', 'Max', '3vhy', 'NoLongerGodTier', 'BestOfAfrika',
         'stxr', 'Panduh', 'Bahu', 'EchoWolf', 'Mezo', 'Zyklus', 'xyzhenrik',
         'Itachi', 'Burple_Paint', 'Azjm', 'Lars', 'angezxi', 'Dew', 'RelentFX',
-        'A7', 'RX'
+        'A7', 'RX', 'Sniperr'
     ];
 
     /* ---------- Render ---------- */
@@ -246,7 +249,7 @@
         ['130,000+', 'members across them']
     ].map(([n, label]) => `<div><dt>${label}</dt><dd>${n}</dd></div>`).join('');
 
-    const ranks = ['Owner', 'Overseer', 'Manager', 'Administrator', 'Moderator', 'Jr. Staff'];
+    const ranks = ['Owner', 'Overseer', 'Head Manager', 'Manager', 'Administrator', 'Moderator', 'Jr. Staff'];
     document.getElementById('roleLadder').innerHTML = ranks.map(rank => {
         const at = roles.filter(r => r.role.split(' / ')[0] === rank).map(r => r.name);
         return at.length ? `<div class="fact"><b>${rank}</b><span>${at.join(', ')}</span></div>` : '';
